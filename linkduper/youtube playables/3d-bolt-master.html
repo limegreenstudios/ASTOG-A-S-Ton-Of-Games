@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+	<base href="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/3d-bolt-master/">
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <title>YT Game Wrapper WebGL Template</title>
+  <link rel="stylesheet" href="data:text/css;charset=utf-8,%23unity-container%20%7B%20position%3A%20absolute%20%7D%0A%23unity-container.unity-desktop%20%7B%20width%3A%20100%25%3B%20height%3A%20100%25%3B%20left%3A%2050%25%3B%20top%3A%2050%25%3B%20transform%3A%20translate(-50%25%2C%20-50%25)%20%7D%0A%23unity-container.unity-mobile%20%7B%20position%3A%20fixed%3B%20width%3A%20100%25%3B%20height%3A%20100%25%20%7D%0A%23unity-canvas%20%7B%20background%3A%20%23231F20%20%7D%0A.unity-mobile%20%23unity-canvas%20%7B%20width%3A%20100%25%3B%20height%3A%20100%25%20%7D%0A%23unity-loading-bar%20%7B%20position%3A%20absolute%3B%20left%3A%2050%25%3B%20top%3A%2050%25%3B%20transform%3A%20translate(-50%25%2C%20-50%25)%3B%20display%3A%20none%20%7D%0A%23unity-logo%20%7B%20width%3A%20154px%3B%20height%3A%20130px%3B%20background%3A%20url('unity-logo-dark.png')%20no-repeat%20center%20%7D%0A%23unity-progress-bar-empty%20%7B%20width%3A%20141px%3B%20height%3A%2018px%3B%20margin-top%3A%2010px%3B%20margin-left%3A%206.5px%3B%20background%3A%20url('progress-bar-empty-dark.png')%20no-repeat%20center%20%7D%0A%23unity-progress-bar-full%20%7B%20width%3A%200%25%3B%20height%3A%2018px%3B%20margin-top%3A%2010px%3B%20background%3A%20url('progress-bar-full-dark.png')%20no-repeat%20center%20%7D%0A%23unity-footer%20%7B%20position%3A%20relative%20%7D%0A.unity-mobile%20%23unity-footer%20%7B%20display%3A%20none%20%7D%0A%23unity-webgl-logo%20%7B%20float%3Aleft%3B%20width%3A%20204px%3B%20height%3A%2038px%3B%20background%3A%20url('webgl-logo.png')%20no-repeat%20center%20%7D%0A%23unity-build-title%20%7B%20float%3A%20right%3B%20margin-right%3A%2010px%3B%20line-height%3A%2038px%3B%20font-family%3A%20arial%3B%20font-size%3A%2018px%20%7D%0A%23unity-fullscreen-button%20%7B%20cursor%3Apointer%3B%20float%3A%20right%3B%20width%3A%2038px%3B%20height%3A%2038px%3B%20background%3A%20url('fullscreen-button.png')%20no-repeat%20center%20%7D%0A%23unity-warning%20%7B%20position%3A%20absolute%3B%20left%3A%2050%25%3B%20top%3A%205%25%3B%20transform%3A%20translate(-50%25)%3B%20background%3A%20white%3B%20padding%3A%2010px%3B%20display%3A%20none%20%7D%0A%0A%2F*%20Remove%20the%20default%20margins%20for%20consistency.%20*%2F%0A*%20%7B%0A%20%20margin%3A%200%3B%0A%7D%0A%0A%2F*%20Match%20the%20viewport.%20*%2F%0Ahtml%2C%20body%20%7B%0A%20%20width%3A%20100%25%3B%0A%20%20height%3A%20100%25%3B%0A%09padding%3A%200%3B%0A%09margin%3A%200%3B%0A%7D%0A%0A%2F*%20Prevent%20the%20canvas%20from%20scrolling.%20*%2F%0Acanvas%20%7B%0A%20%20display%3A%20block%3B%0A%7D%0A" nonce="UtjoIwWQFEH20xDrGzk9Rw">
+  <script src="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/ytgame.js" nonce="UtjoIwWQFEH20xDrGzk9Rw">// Load YT Game API code</script>
+</head>
+
+<body>
+  <div id="unity-container" class="unity-desktop">
+    <canvas id="unity-canvas" width=100% height=100% tabindex="-1"></canvas>
+    <div id="unity-loading-bar">
+      <div id="unity-logo"></div>
+      <div id="unity-progress-bar-empty">
+        <div id="unity-progress-bar-full"></div>
+      </div>
+    </div>
+    <div id="unity-warning"> </div>
+  </div>
+
+  <script src="data:application/javascript;charset=utf-8,%22use%20strict%22%3Bconst%20DIST%3D1%2CEXT%3DDIST%3F%22.min.js%22%3A%22.js%22%3Bfunction%20loadScript(e%2Cr)%7Breturn%20loadScriptFromPath(e%2B%22lib%2F%22%2Br%2BEXT)%7Dfunction%20loadScriptFromPath(a)%7Breturn%20new%20Promise((r%2Ce)%3D%3E%7Bif(%22object%22%3D%3Dtypeof%20window)%7Blet%20e%3Ddocument.createElement(%22script%22)%3Be.type%3D%22text%2Fjavascript%22%2Ce.src%3Da%2Ce.onload%3Dr%2Cdocument.head.appendChild(e)%7Delse%22function%22%3D%3Dtypeof%20importScripts%3F(importScripts(a)%2Cr())%3Ae()%7D)%7Dfunction%20currentScriptPath()%7Btry%7Bthrow%20new%20Error(%22%22)%7Dcatch(e)%7Blet%20r%3De.stack%2Ca%3D(-1!%3D%3Dr.indexOf(%22%40%22)%3Fr.split(%22%40%22)%5B1%5D.split(%22%5Cn%22)%3Ar.split(%22(%22)%5B1%5D.split(%22)%22))%5B0%5D%3Breturn%20a.substring(0%2Ca.lastIndexOf(%22%2F%22))%2B%22%2F%22%7D%7Dlet%20unrarMemoryFileLocation%3Dnull%2Cg_on_loaded_cb%3Dnull%2CunrarReady%3Dnew%20Promise((e%2Cr)%3D%3E%7Bg_on_loaded_cb%3De%7D)%3Bclass%20Unarchiver%7Bstatic%20async%20load(e%3Dnull)%7Breturn%20e%3De%7C%7C%5B%22zip%22%2C%22rar%22%2C%22tar%22%2C%22gz%22%2C%22xz%22%2C%22bz2%22%5D%2CPromise.all(e.map(this._loadFormat))%7Dstatic%20async%20_loadFormat(t)%7Bif(!(t%20in%20Unarchiver.loadedFormats))%7Blet%20a%3DcurrentScriptPath()%3Breturn%20Unarchiver.loadedFormats%5Bt%5D%3Dnew%20Promise(async(e%2Cr)%3D%3E%7Bswitch(t)%7Bcase%22zip%22%3Aawait%20loadScript(a%2C%22jszip%22)%3Bbreak%3Bcase%22rar%22%3AunrarMemoryFileLocation%3Da%2B%22lib%2Flibunrar.js.mem%22%2Cawait%20loadScript(a%2C%22libunrar%22)%2Cawait%20unrarReady%3Bbreak%3Bcase%22tar%22%3Aawait%20loadScript(a%2C%22libuntar%22)%3Bbreak%3Bcase%22gz%22%3Aawait%20loadScript(a%2C%22pako_inflate%22)%3Bbreak%3Bcase%22xz%22%3Aawait%20loadScript(a%2C%22xz%22)%3Bbreak%3Bcase%22bz2%22%3Aawait%20loadScript(a%2C%22bz2%22)%3Bbreak%3Bdefault%3Athrow%20new%20Error(%22Unknown%20archive%20format%20'%22%2Bt%2B%22'.%22)%7De()%7D)%7Dawait%20Unarchiver.loadedFormats%5Bt%5D%7Dstatic%20open(r%2Cl%3Dnull)%7Blet%20o%3Dthis%3Breturn%20new%20Promise((i%2Ce)%3D%3E%7Blet%20n%3Dr.name%3Bl%3Dl%7C%7Cnull%3Blet%20s%3Dnew%20FileReader%3Bs.onload%3Dasync()%3D%3E%7Blet%20e%3Ds.result%3Bo._isGzip(e)%3F(await%20o._loadFormat(%22gz%22)%2Ce%3Dpako.inflate(e).buffer)%3Ao._isXZ(e)%3F(await%20o._loadFormat(%22xz%22)%2Ce%3DtoXZ(new%20Uint8Array(e)%2C0%2C0%2C0%2C2**28).buffer)%3Ao._isBZ2(e)%26%26(await%20o._loadFormat(%22bz2%22)%2Ce%3Dbz2.decompress(new%20Uint8Array(e)).buffer)%3Blet%20r%3Dnull%2Ca%3D%5B%5D%2Ct%3Dnull%3Bif(o._isRarFile(e))t%3D%22rar%22%2Cawait%20o._loadFormat(t)%2Cr%3Do._rarOpen(n%2Cl%2Ce)%2Ca%3Do._rarGetEntries(r)%3Belse%20if(o._isZipFile(e))t%3D%22zip%22%2Cawait%20o._loadFormat(t)%2Cr%3Dawait%20o._zipOpen(n%2Cl%2Ce)%2Ca%3Do._zipGetEntries(r)%3Belse%7Bif(!o._isTarFile(e))throw%20new%20Error(%22The%20archive%20type%20is%20unknown%22)%3Bt%3D%22tar%22%2Cawait%20o._loadFormat(t)%2Cr%3Do._tarOpen(n%2Cl%2Ce)%2Ca%3Do._tarGetEntries(r)%7Da.sort((e%2Cr)%3D%3Ee.name.localeCompare(r.name))%2Ci(%7Bfile_name%3An%2Carchive_type%3At%2Carray_buffer%3Ae%2Centries%3Aa%2Chandle%3Ar%7D)%7D%2Cs.readAsArrayBuffer(r)%7D)%7Dstatic%20close(e)%7Be.file_name%3Dnull%2Ce.archive_type%3Dnull%2Ce.array_buffer%3Dnull%2Ce.entries%3Dnull%2Ce.handle%3Dnull%7Dstatic%20_rarOpen(e%2Cr%2Ca)%7Breturn%7Bfile_name%3Ae%2Carray_buffer%3Aa%2Cpassword%3Ar%2Crar_files%3A%5B%7Bname%3Ae%2Csize%3Aa.byteLength%2Ctype%3A%22%22%2Ccontent%3Anew%20Uint8Array(a)%7D%5D%7D%7Dstatic%20async%20_zipOpen(e%2Cr%2Ca)%7Breturn%7Bfile_name%3Ae%2Carray_buffer%3Aa%2Cpassword%3Ar%2Czip%3Aawait%20JSZip.loadAsync(a)%7D%7Dstatic%20_tarOpen(e%2Cr%2Ca)%7Breturn%7Bfile_name%3Ae%2Carray_buffer%3Aa%2Cpassword%3Ar%7D%7Dstatic%20_rarGetEntries(n)%7Breturn%20Object.entries(readRARFile(n.rar_files%2Cn.password)).map((%5B%2Ce%5D)%3D%3E%7Blet%20t%3De.name%2Ci%3De.is_file%3Breturn%7Bname%3At%2Cis_file%3Ae.is_file%2Csize_compressed%3Ae.size_compressed%2Csize_uncompressed%3Ae.size_uncompressed%2Cread%3A()%3D%3Enew%20Promise((r%2Ca)%3D%3E%7Bif(i)try%7BreadRARContent(n.rar_files%2Cn.password%2Ct%2Ce%3D%3E%7Br(new%20File(%5Be%5D%2Ct))%7D)%7Dcatch(e)%7Ba(e)%7Delse%20r(null)%7D)%7D%7D)%7Dstatic%20_zipGetEntries(e)%7Breturn%20Object.entries(e.zip.files).map((%5B%2Ca%5D)%3D%3E%7Blet%20t%3Da.name%2Ci%3D!a.dir%3Bvar%20e%3Da._data%3Fa._data.compressedSize%3A0%2Cr%3Da._data%3Fa._data.uncompressedSize%3A0%3Breturn%7Bname%3At%2Cis_file%3Ai%2Csize_compressed%3Ae%2Csize_uncompressed%3Ar%2Cread%3A()%3D%3Enew%20Promise(async(e%2Cr)%3D%3E%7Be(i%3Fnew%20File(%5Bawait%20a.async(%22blob%22)%5D%2Ct)%3Anull)%7D)%7D%7D)%7Dstatic%20_tarGetEntries(s)%7Breturn%20tarGetEntries(s.file_name%2Cs.array_buffer).map(t%3D%3E%7Blet%20i%3Dt.name%2Cn%3Dt.is_file%3Bvar%20e%3Dt.size%3Breturn%7Bname%3Ai%2Cis_file%3An%2Csize_compressed%3Ae%2Csize_uncompressed%3Ae%2Cread%3A()%3D%3Enew%20Promise((e%2Cr)%3D%3E%7Bvar%20a%3Bn%3F(a%3DtarGetEntryData(t%2Cs.array_buffer)%2Ce(new%20File(%5Ba.buffer%5D%2Ci)))%3Ae(null)%7D)%7D%7D)%7Dstatic%20_isRarFile(e)%7Bif(e.byteLength%3C8)return!1%3Be%3Dnew%20Uint8Array(e%2C0%2C8)%3Breturn%2082%3D%3De%5B0%5D%26%26(69%3D%3De%5B1%5D%26%26126%3D%3De%5B2%5D%26%2694%3D%3De%5B3%5D%7C%7C97%3D%3De%5B1%5D%26%26114%3D%3De%5B2%5D%26%2633%3D%3De%5B3%5D%26%2626%3D%3De%5B4%5D%26%267%3D%3De%5B5%5D%26%26(0%3D%3De%5B6%5D%7C%7C1%3D%3De%5B6%5D%26%260%3D%3De%5B7%5D))%7Dstatic%20_isZipFile(e)%7Breturn%20this._checkHeader(%5B80%2C75%2C3%2C4%5D%2Ce)%7Dstatic%20_isTarFile(e)%7Breturn%20this._checkHeader(%5B117%2C115%2C116%2C97%2C114%5D%2Ce%2C257%2C512)%7Dstatic%20_isGzip(e)%7Breturn%20this._checkHeader(%5B31%2C139%2C8%5D%2Ce)%7Dstatic%20_isBZ2(e)%7Breturn%20this._checkHeader(%5B66%2C90%2C104%5D%2Ce)%7Dstatic%20_isXZ(e)%7Breturn%20this._checkHeader(%5B253%2C55%2C122%2C88%2C90%2C0%5D%2Ce)%7Dstatic%20_checkHeader(r%2Ce%2Ca%3D0%2Ct%3Dnull)%7Bvar%20i%3Da%2Br.length%3Bif(e.byteLength%3C(t%7C%7Ci))return!1%3Bvar%20n%3Dnew%20Uint8Array(e%2Ca%2Ci)%3Bfor(let%20e%3D0%3Be%3Cr.length%3B%2B%2Be)if(n%5Be%5D!%3Dr%5Be%5D)return!1%3Breturn!0%7D%7DUnarchiver.loadedFormats%3D%7B%7D%3B%0A" nonce="UtjoIwWQFEH20xDrGzk9Rw">// used for decompression if zip files are used</script>
+  <script nonce="UtjoIwWQFEH20xDrGzk9Rw"> // Logic for Unity contianer
+    var container = document.querySelector("#unity-container");
+    var canvas = document.querySelector("#unity-canvas");
+    var loadingBar = document.querySelector("#unity-loading-bar");
+    var progressBarFull = document.querySelector("#unity-progress-bar-full");
+    var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+    var fullscreenOverlayButton = document.querySelector("#unity-overlay-fullscreen-button");
+    var quitcanvas = document.querySelector("#quit-canvas");
+    var warningBanner = document.querySelector("#unity-warning");
+
+    // For YT it is strongly encouraged that all warnings / errors show in
+    // console and banners should be in game as needed to not confuse users.
+    // 
+    // If needed please uncomment section below to show a temporary message 
+    // banner/ribbon for a few seconds, or a permanent error message on top 
+    // of the canvas if type=='error'.
+    function unityShowBanner(msg, type) {
+      // function updateBannerVisibility() {
+      //   warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+      // }
+      // var div = document.createElement('div');
+      // div.innerHTML = msg;
+      // warningBanner.appendChild(div);
+      // if (type == 'error') div.style = 'background: red; padding: 10px;';
+      // else {
+      //   if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+      //   setTimeout(function() {
+      //     warningBanner.removeChild(div);
+      //     updateBannerVisibility();
+      //   }, 5000);
+      // }
+      // updateBannerVisibility();
+    }
+
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/Screw.loader.js";
+    var config = {
+      dataUrl: buildUrl + "/Screw.data.unityweb",
+      frameworkUrl: buildUrl + "/Screw.framework.js.unityweb",
+        codeUrl: buildUrl + "/Screw.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Joy Master",
+      productName: "Pin Match 3D",
+      productVersion: "1.0.0",
+      showBanner: unityShowBanner,
+    };
+
+    // By default, Unity keeps WebGL canvas render target size matched with
+    // the DOM size of the canvas element (scaled by window.devicePixelRatio)
+    // Set this to false if you want to decouple this synchronization from
+    // happening inside the engine, and you would instead like to size up
+    // the canvas DOM size and WebGL render target sizes yourself.
+    // config.matchWebGLToCanvasSize = false;
+
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      // Mobile device style: fill the whole browser client area with the game canvas:
+
+      var meta = document.createElement('meta');
+      meta.name = 'viewport';
+      meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+      container.className = "unity-mobile";
+      canvas.className = "unity-mobile";
+
+      // To lower canvas resolution on mobile devices to gain some
+      // performance, uncomment the following line:
+      // config.devicePixelRatio = 1;
+
+    } else {
+      // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+    }
+
+    loadingBar.style.display = "block";
+
+    const subZipStr = '.zip';
+    const subWASMStr = '.wasm';
+    const subJSStr = '.js';
+    const subDataStr = '.data';
+    
+    // loadResources is only used if you need load Zipped files for .wasm, or .data and need 
+    // them to be decompressed. If the file is not zipped we bypass decompression step automatically,
+    // however its best to not trigger this if you dont used compression. 
+    // NOTE: GZip does not work ATM.  If this is needed Unarchiver will need to be updated.
+    loadResources = (callback) => {
+      // Check the Data Url first, followed by the WASM file
+      var dataUrl = config.dataUrl;
+      var shouldDecompress = true;
+      // check if .zip already exists in the URL, if it doesnt check if a .zip file exists
+      if (!dataUrl.includes(subZipStr)) {
+        if (UrlExists(dataUrl + subZipStr)) {
+          dataUrl = dataUrl + subZipStr;
+        } else {
+          shouldDecompress = false;
+        }
+      }
+
+      if (shouldDecompress)
+      {
+        var blobTypeData = GetBlobType(dataUrl);
+        DecompressFile(dataUrl, blobTypeData, (file) => {
+          config.dataUrl = file;
+          LoadWASM(callback);
+        });
+      }
+      else
+      {
+        LoadWASM(callback);
+      }
+    }
+
+    // Fetch/Load a file then call our callback 
+    loadZipData = (url, callback) => {
+      fetch(url)
+        .then(response => response.blob())
+        .then(blob => {
+          callback(blob);
+        });
+    }
+
+    function LoadWASM(callback)
+    {
+      // After Data file is checked decompress and check WASM file, followed by our callback
+      var codeUrl = config.codeUrl;
+      var shouldDecompress = true;
+
+      // check if .zip already exists in the URL, if it doesnt check if a .zip file exists
+      if (!codeUrl.includes(subZipStr)) {
+        if (UrlExists(codeUrl + subZipStr)) {
+          codeUrl = codeUrl + subZipStr;
+        } else {
+          shouldDecompress = false;
+        }
+      }
+
+      // decompress if using a zip file, otherwise just load regular wasm file
+      if (shouldDecompress) {
+        // Decompress the file based on the type, WASM, JS, etc.
+        // if you need more types please add a const above and modify the type logic below.
+        var blobTypeWASM = GetBlobType(codeUrl);
+        DecompressFile(codeUrl, blobTypeWASM, (file) => {
+          config.codeUrl = file;
+          callback();
+        });
+      } else {
+        callback();
+      }
+    }
+
+    function GetBlobType(urlToCheck) {
+      // if you need more types please add a const above and modify the type logic below.
+      // Note that octet-stream default is for .data files, JS and WASM have their own MIME types.
+      var blobType = 'application/octet-stream';
+      if (urlToCheck.includes(subWASMStr)){
+        blobType = 'application/wasm';
+      } else if (urlToCheck.includes(subJSStr)){
+        blobType = 'text/javascript';
+      } 
+      return blobType;
+    }
+
+    // Check if URL / File exists
+    function UrlExists(urlToCheck)
+    {
+        var httpReq = new XMLHttpRequest();
+        httpReq.open('HEAD', urlToCheck, false);
+        httpReq.send();
+        return httpReq.status!=404;
+    }
+
+    // decompress files and call callback
+    // TODO: test and potentially switch to Compression Streams API
+    function DecompressFile(file, blobMimeType, callback) {
+      let decompressedFile;
+
+      loadZipData(file, (f) => {
+        Unarchiver.open(f).then(async function (archive) {
+          for (let entry of archive.entries) {
+            if (entry.is_file) {
+              let entryRead = await entry.read();
+              let entryData = await entryRead.arrayBuffer();
+              let dataBlob = new Blob([new Uint8Array(entryData)], { type: blobMimeType });
+              decompressedFile = window.URL.createObjectURL(dataBlob);
+            }
+          }
+          callback(decompressedFile);
+        });
+      });
+    }
+
+    var unityGameInstance = null;
+    // Setup the Unity section once zip file is downloaded and decompressed
+    function InitUnitySection() {
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          progressBarFull.style.width = 100 * progress + "%";
+          }).then((unityInstance) => {
+            unityGameInstance = unityInstance;
+            loadingBar.style.display = "none";
+          }).catch((message) => {
+            console.error(message);
+          });
+      };
+
+      document.body.appendChild(script);
+    }
+
+    // Path 1: Use this path if no decompression of your .wasm, .data, .js files are needed
+    InitUnitySection();
+
+    // Path 2: Use this path to Load resources (.wasm, .data) that are Zipped and need to be decompressed
+    // if you dont use compresseion its best to comment out Path 1 and uncomment Path 2.
+    // loadResources(InitUnitySection);  // Uncomment this line to start Unity by loading zipped files
+  </script>
+</body>
+</html>

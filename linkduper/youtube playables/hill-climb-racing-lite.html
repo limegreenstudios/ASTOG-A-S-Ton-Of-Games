@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@ed57fd6dbc91143221b05fdf61be73bacc375843/hill-climb-racing-lite/">
+	<meta charset="ut-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, minimal-ui, shrink-to-fit=no">
+	<meta name="mobile-web-app-capable" content="yes">
+	<script src="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/ytgame.js" nonce="TPIafyWGMIB2_8Gk5HFfiA"></script>
+	<!-- <script src="dmloader.js"></script> -->
+	<!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+   
+       <!-- Store values in a hidden div or data attributes -->
+	   <div id="engine-config"
+	   data-engine-arguments="--verify-graphics-calls=false,"
+	   data-custom-heap-size= "33554432"
+	   data-exe-name= "HCRLite"
+	   data-display-width= "470"
+	   data-display-height= "836"></div>
+	   <!-- <div id="engine-config"
+	   data-engine-arguments="test"
+	   data-custom-heap-size= 128 
+	   data-exe-name= "HCRLite"
+	   data-display-width= 470 
+	   data-display-height= 836 ></div> -->
+
+	<!--<script src="dmloader.js"></script>-->
+	<script src="data:application/javascript;charset=utf-8,%2F%2F%20loader.js%0A%0A%2F%2F%20Function%20to%20load%20dmloader.js%20dynamically%0Afunction%20loadDMLoader()%20%7B%0A%20%20%20%20var%20script%20%3D%20document.createElement('script')%3B%0A%20%20%20%20script.src%20%3D%20'dmloader2.js'%3B%20%20%2F%2F%20Update%20this%20path%20as%20needed%0A%20%20%20%20script.async%20%3D%20true%3B%0A%20%20%20%20script.onload%20%3D%20function()%20%7B%0A%20%20%20%20%20%20%20%20%2F%2Fconsole.log('dmloader2.js%20loaded%20successfully.')%3B%0A%20%20%20%20%20%20%20%20initializeApp()%3B%20%2F%2F%20Call%20your%20initialization%20function%20here%0A%20%20%20%20%7D%3B%0A%20%20%20%20script.onerror%20%3D%20function()%20%7B%0A%20%20%20%20%20%20%20%20console.error('Failed%20to%20load%20dmloader2.js')%3B%0A%20%20%20%20%7D%3B%0A%20%20%20%20document.head.appendChild(script)%3B%20%20%2F%2F%20Append%20to%20head%20to%20avoid%20inline%20script%20issues%0A%7D%0A%0A%2F%2F%20Function%20to%20retrieve%20configuration%20values%20from%20the%20DOM%0Afunction%20getConfigFromDOM()%20%7B%0A%20%20%20%20var%20configElement%20%3D%20document.getElementById('engine-config')%3B%0A%20%20%20%20return%20%7B%0A%20%20%20%20%20%20%20%20engineArguments%3A%20%5B%22--verify-graphics-calls%3Dfalse%22%2C%5D%2C%20%20%20%20%20%20%20%20%2F%2FconfigElement.getAttribute('data-engine-arguments').split('%2C').filter(Boolean)%2C%0A%20%20%20%20%20%20%20%20customHeapSize%3A%20parseInt(configElement.getAttribute('data-custom-heap-size')%2C%2010)%2C%0A%20%20%20%20%20%20%20%20exeName%3A%20configElement.getAttribute('data-exe-name')%2C%0A%20%20%20%20%20%20%20%20displayWidth%3A%20parseInt(configElement.getAttribute('data-display-width')%2C%2010)%2C%0A%20%20%20%20%20%20%20%20displayHeight%3A%20parseInt(configElement.getAttribute('data-display-height')%2C%2010)%0A%20%20%20%20%7D%3B%0A%7D%0A%0A%2F%2F%20Function%20to%20initialize%20the%20Defold%20app%20after%20dmloader.js%20is%20loaded%0Afunction%20initializeApp()%20%7B%0A%20%20%20%20%2F%2FNEEDED%20for%20dynamic%0A%20%20%20%20var%20config%20%3D%20getConfigFromDOM()%3B%0A%20%20%20%20%2F%2F%20console.log(%22Printing%20configs%22)%3B%0A%20%20%20%20%2F%2F%20console.log(config)%3B%0A%0A%0A%0A%0A%20%20%20%20%2F%2F%20Now%20you%20can%20use%20config.engineArguments%2C%20config.customHeapSize%2C%20and%20config.exeName%0A%20%20%20%20Module%5B'INITIAL_MEMORY'%5D%20%3D%20config.customHeapSize%3B%0A%0A%20%20%20%20var%20engine_arguments%20%3D%20%5B%22--verify-graphics-calls%3Dfalse%22%2C%5D%0A%20%20%20%20%20%20%20%20engine_arguments.push(%22--verify-graphics-calls%3Dfalse%22)%0A%20%20%20%20Module%5B'onRuntimeInitialized'%5D%20%3D%20function()%20%7B%0A%20%20%20%20%20%20%20%20Module.runApp(%22canvas%22%2C%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20archive_location_filter%3A%20function(path)%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20config.exeName%20%2B%20%22.wasm%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20engine_arguments%3A%20engine_arguments%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20custom_heap_size%3A%20config.customHeapSize%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20full_screen_container%3A%20%22%23canvas-container%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20disable_context_menu%3A%20true%0A%20%20%20%20%20%20%20%20%7D)%3B%0A%20%20%20%20%7D%3B%0A%20%20%20%20%2F%2F%20Call%20EngineLoader.load%0A%20%20%20%20%0A%20%20%20%20EngineLoader.load(%22canvas%22%2C%20config.exeName)%3B%0A%20%20%20%20%2F%2F%20Resize%20the%20game%20canvas%0A%20%20%20%20function%20resize_game_canvas()%20%7B%0A%20%20%20%20%20%20%20%20var%20is_iOS%20%3D%20%2FiPad%7CiPhone%7CiPod%2F.test(navigator.userAgent)%20%26%26%20!window.MSStream%3B%0A%20%20%20%20%20%20%20%20var%20buttonHeight%20%3D%200%3B%0A%20%20%20%20%20%20%20%20var%20prevInnerWidth%20%3D%20-1%3B%0A%20%20%20%20%20%20%20%20var%20prevInnerHeight%20%3D%20-1%3B%0A%20%20%20%20%20%20%20%20if%20(is_iOS)%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20window.scrollTo(0%2C%200)%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20var%20app_container%20%3D%20document.getElementById('app-container')%3B%0A%20%20%20%20%20%20%20%20var%20game_canvas%20%3D%20document.getElementById('canvas')%3B%0A%20%20%20%20%20%20%20%20var%20innerWidth%20%3D%20window.innerWidth%3B%0A%20%20%20%20%20%20%20%20var%20innerHeight%20%3D%20window.innerHeight%20-%20buttonHeight%3B%0A%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20if%20(prevInnerWidth%20%3D%3D%20innerWidth%20%26%26%20prevInnerHeight%20%3D%3D%20innerHeight)%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20return%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20prevInnerWidth%20%3D%20innerWidth%3B%0A%20%20%20%20%20%20%20%20prevInnerHeight%20%3D%20innerHeight%3B%0A%20%20%20%20%20%20%20%20config.displayWidth%20%3D%20innerWidth%3B%0A%20%20%20%20%20%20%20%20config.displayHeight%20%3D%20innerHeight%3B%0A%0A%20%20%20%20%20%20%20%20var%20width%20%3D%20config.displayWidth%3B%0A%20%20%20%20%20%20%20%20var%20height%20%3D%20config.displayHeight%3B%0A%20%20%20%20%20%20%20%20var%20targetRatio%20%3D%20width%20%2F%20height%3B%0A%20%20%20%20%20%20%20%20var%20actualRatio%20%3D%20innerWidth%20%2F%20innerHeight%3B%0A%0A%20%20%20%20%20%20%20%20%2F%2F%20Handle%20different%20scaling%20modes%0A%20%20%20%20%20%20%20%20if%20(innerWidth%20%3C%20width%20%7C%7C%20innerHeight%20%3C%20height)%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20(actualRatio%20%3E%20targetRatio)%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20width%20%3D%20innerHeight%20*%20targetRatio%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20height%20%3D%20innerHeight%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20app_container.style.marginLeft%20%3D%20((innerWidth%20-%20width)%20%2F%202)%20%2B%20%22px%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20app_container.style.marginTop%20%3D%20%220px%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20width%20%3D%20innerWidth%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20height%20%3D%20innerWidth%20%2F%20targetRatio%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20app_container.style.marginLeft%20%3D%20%220px%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20app_container.style.marginTop%20%3D%20((innerHeight%20-%20height)%20%2F%202)%20%2B%20%22px%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%20else%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20app_container.style.marginLeft%20%3D%20((innerWidth%20-%20width)%20%2F%202)%20%2B%20%22px%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20app_container.style.marginTop%20%3D%20((innerHeight%20-%20height)%20%2F%202)%20%2B%20%22px%22%3B%0A%20%20%20%20%20%20%20%20%7D%0A%0A%20%20%20%20%20%20%20%20app_container.style.width%20%3D%20width%20%2B%20%22px%22%3B%0A%20%20%20%20%20%20%20%20app_container.style.height%20%3D%20height%20%2B%20buttonHeight%20%2B%20%22px%22%3B%0A%20%20%20%20%20%20%20%20game_canvas.width%20%3D%20width%3B%0A%20%20%20%20%20%20%20%20game_canvas.height%20%3D%20height%3B%0A%0A%20%20%20%20%7D%0A%0A%20%20%20%20resize_game_canvas()%3B%0A%20%20%20%20window.addEventListener('resize'%2C%20resize_game_canvas%2C%20false)%3B%0A%20%20%20%20window.addEventListener('orientationchange'%2C%20resize_game_canvas%2C%20false)%3B%0A%20%20%20%20window.addEventListener('focus'%2C%20resize_game_canvas%2C%20false)%3B%0A%7D%0A%0A%2F%2F%20Load%20dmloader.js%20and%20initialize%20the%20application%0AloadDMLoader()%3B%0A" nonce="TPIafyWGMIB2_8Gk5HFfiA"></script>
+	<script src="data:application/javascript;charset=utf-8,%2F%2F%20yt-functions.js%0Afunction%20SetYTCallbacks()%7B%0A%20%20%20%20const%20audioCallback%20%3D%0A%20%20%20%20ytgame.system.onAudioEnabledChange((isAudioEnabled)%20%3D%3E%20%7B%0A%20%20%20%20if%20(isAudioEnabled)%20%7B%0A%20%20%20%20%20%20%20%20JsToDef.send(%22onAudio%22%2C%20true)%0A%20%20%20%20%7D%20else%20%7B%0A%20%20%20%20%20%20%20%20JsToDef.send(%22onAudio%22%2C%20false)%0A%20%20%20%20%7D%09%09%09%0A%20%20%20%20%7D)%3B%0A%20%20%20%20const%20pauseCallback%20%3D%20ytgame.system.onPause(()%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20JsToDef.send(%22onPause%22)%3B%0A%20%20%20%20%7D)%3B%0A%20%20%20%20const%20unsetCallback%20%3D%20ytgame.system.onResume(()%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20JsToDef.send(%22onResume%22)%0A%20%20%20%20%7D)%3B%0A%7D%0A%0Afunction%20SaveYT(data)%7B%0A%20%20%20%20ytgame.game.saveData(data).then(()%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20JsToDef.send(%22saveSuccess%22)%0A%20%20%20%20%7D%2C%20(e)%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20JsToDef.send(%22saveFailed%22)%0A%20%20%20%20%7D)%3B%0A%7D%0Afunction%20LoadYT()%7B%0A%20%20%20%20ytgame.game.loadData().then((data)%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20JsToDef.send(%22loadData%22%2C%20data)%3B%0A%20%20%20%20%7D)%3B%0A%7D%0Afunction%20GetLocalTag()%7B%0A%20%20%20%20const%20localTag%20%3D%20ytgame.system.getLanguage().then((result)%20%3D%3E%20result).then((something)%20%3D%3E%20JsToDef.send(%22language%22%2C%20something))%3B%0A%7D%0A" nonce="TPIafyWGMIB2_8Gk5HFfiA"></script>
+ 
+	<title>HCR Lite 1.0</title>
+	<style type='text/css'>
+	/* Disable user selection to avoid strange bug in Chrome on Windows:
+	* Selecting a text outside the canvas, then clicking+draging would
+	* drag the selected text but block mouse down/up events to the engine.
+	*/
+	body {
+	
+		position: fixed; /* Prevent overscroll */
+	
+		margin:0;
+		padding:0;
+	}
+
+	.canvas-app-container {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	.canvas-app-container:-webkit-full-screen {
+		/* Auto width and height in Safari/Chrome fullscreen. */
+		width: auto;
+		height: auto;
+	}
+
+	#canvas {
+		outline: none;
+		border: 0;
+		width: 100%;
+		vertical-align: bottom;
+	}
+
+	#canvas-container {
+		position: relative;
+	}
+
+	canvas:focus, canvas:active {
+		outline: none;
+		border: 0;
+		ie-dummy: expression(this.hideFocus=true);
+		-moz-outline-style: none;
+	}
+
+	div {
+		-webkit-tap-highlight-color: rgba(0,0,0,0);
+		-webkit-touch-callout: none;
+		-webkit-user-select: none;
+		-khtml-user-select: none;
+		-moz-user-select: none;
+		-ms-user-select: none;
+		user-select: none;
+	}
+	</style>
+</head>
+
+<body>
+	<div id="app-container" class="canvas-app-container">
+		<div id="canvas-container" class="canvas-app-canvas-container">
+			<canvas id="canvas" class="canvas-app-canvas" tabindex="1" width="470" height="836"></canvas>
+		</div>
+	</div>
+</body>
+</html>

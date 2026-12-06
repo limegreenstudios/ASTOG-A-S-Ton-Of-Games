@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <base href="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/stacky-dash/">
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <title>YT Game Wrapper WebGL Template</title>
+  <link rel="stylesheet" href="data:text/css;charset=utf-8,body%20%7B%20padding%3A%200%3B%20margin%3A%200%20%7D%0A%23unity-container%20%7B%20position%3A%20absolute%3B%20width%3A%20100%25%20!important%3B%20height%3A%20100%25%20!important%3B%20overflow%3A%20hidden%3B%7D%0A%23unity-canvas%20%7B%20width%3A%20100%25%20!important%3B%20height%3A%20100%25%20!important%3B%20background%3A%20%23BF3320%20%7D%0A.unity-mobile%20%23unity-canvas%20%7B%20width%3A%20100%25%3B%20height%3A%20100%25%20%7D%0A%23unity-loading-bar%20%7B%20position%3A%20absolute%3B%20left%3A%2050%25%3B%20top%3A%2050%25%3B%20transform%3A%20translate(-50%25%2C%20-50%25)%3B%20display%3A%20none%20%7D%0A%23unity-logo%20%7B%20width%3A%20154px%3B%20height%3A%20130px%3B%20background%3A%20url('unity-logo-dark.png')%20no-repeat%20center%20%7D%0A%23unity-progress-bar-empty%20%7B%20width%3A%20141px%3B%20height%3A%2018px%3B%20margin-top%3A%2010px%3B%20margin-left%3A%206.5px%3B%20background%3A%20url('progress-bar-empty-dark.png')%20no-repeat%20center%20%7D%0A%23unity-progress-bar-full%20%7B%20width%3A%200%25%3B%20height%3A%2018px%3B%20margin-top%3A%2010px%3B%20background%3A%20url('progress-bar-full-dark.png')%20no-repeat%20center%20%7D%0A%23unity-footer%20%7B%20position%3A%20relative%3B%20display%3A%20none%20!important%3B%20%7D%0A.unity-mobile%20%23unity-footer%20%7B%20display%3A%20none%20%7D%0A%23unity-webgl-logo%20%7B%20float%3Aleft%3B%20width%3A%20204px%3B%20height%3A%2038px%3B%20background%3A%20url('webgl-logo.png')%20no-repeat%20center%20%7D%0A%23unity-build-title%20%7B%20float%3A%20right%3B%20margin-right%3A%2010px%3B%20line-height%3A%2038px%3B%20font-family%3A%20arial%3B%20font-size%3A%2018px%20%7D%0A%23unity-fullscreen-button%20%7B%20cursor%3Apointer%3B%20float%3A%20right%3B%20width%3A%2038px%3B%20height%3A%2038px%3B%20background%3A%20url('fullscreen-button.png')%20no-repeat%20center%20%7D%0A%23unity-warning%20%7B%20position%3A%20absolute%3B%20left%3A%2050%25%3B%20top%3A%205%25%3B%20transform%3A%20translate(-50%25)%3B%20background%3A%20white%3B%20padding%3A%2010px%3B%20display%3A%20none%20%7D%0A" nonce="HAt98xrEi1FgKij6Uu5NSw">
+  <script src="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/ytgame.js" nonce="HAt98xrEi1FgKij6Uu5NSw">// Load YT Game API code</script>
+</head>
+
+<body>
+  <div id="unity-container" class="unity-desktop">
+    <canvas id="unity-canvas" width=100% height=100% tabindex="-1"></canvas>
+    <div id="unity-loading-bar">
+      <div id="unity-logo"></div>
+      <div id="unity-progress-bar-empty">
+        <div id="unity-progress-bar-full"></div>
+      </div>
+    </div>
+    <div id="unity-warning"> </div>
+  </div>
+
+  <script src="unarchiver.min.js" nonce="HAt98xrEi1FgKij6Uu5NSw"></script>
+  <script nonce="HAt98xrEi1FgKij6Uu5NSw">
+    var container = document.querySelector("#unity-container");
+    var canvas = document.querySelector("#unity-canvas");
+    var loadingBar = document.querySelector("#unity-loading-bar");
+    var progressBarFull = document.querySelector("#unity-progress-bar-full");
+    var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+    var fullscreenOverlayButton = document.querySelector("#unity-overlay-fullscreen-button");
+    var quitcanvas = document.querySelector("#quit-canvas");
+    var warningBanner = document.querySelector("#unity-warning");
+    function unityShowBanner(msg, type) {}
+
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/Web.loader.js";
+    var config = {
+      dataUrl: buildUrl + "/Web.data.unityweb",
+      frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
+        codeUrl: buildUrl + "/Web.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Born2Play",
+      productName: "StackyDash",
+      productVersion: "4.8.6",
+      showBanner: unityShowBanner,
+    };
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      var meta = document.createElement('meta');
+      meta.name = 'viewport';
+      meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+      container.className = "unity-mobile";
+      canvas.className = "unity-mobile";
+    } else {
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+    }
+
+    loadingBar.style.display = "block";
+    loadResources = (callback) => {
+      var codeUrl = config.codeUrl;
+      var shouldDecompress = true;
+
+      let processedCount = 0;
+
+      let readyDefiner = () => {
+        processedCount++;
+        if(processedCount === 2) {
+          callback();
+        }
+      }
+
+      DecompressFile(config.codeUrl, 'application/wasm', (file) => {
+        config.codeUrl = file;
+        readyDefiner();
+      });
+
+      DecompressFile(config.dataUrl, 'application/data', (file) => {
+        config.dataUrl = file;
+        readyDefiner();
+      });
+    }
+    loadZipData = (url, callback) => {
+      fetch(url)
+        .then(response => response.blob())
+        .then(blob => {
+          callback(blob);
+        });
+    }
+    function UrlExists(urlToCheck)
+    {
+        var httpReq = new XMLHttpRequest();
+        httpReq.open('HEAD', urlToCheck, false);
+        httpReq.send();
+        return httpReq.status!=404;
+    }
+    function DecompressFile(file, blobMimeType, callback) {
+      let decompressedFile;
+
+      loadZipData(file, (f) => {
+        Unarchiver.open(f).then(async function (archive) {
+          for (let entry of archive.entries) {
+            if (entry.is_file) {
+              let entryRead = await entry.read();
+              let entryData = await entryRead.arrayBuffer();
+              let dataBlob = new Blob([new Uint8Array(entryData)], { type: blobMimeType });
+              decompressedFile = window.URL.createObjectURL(dataBlob);
+            }
+          }
+          callback(decompressedFile);
+        });
+      });
+    }
+
+    var unityGameInstance = null;
+    function InitUnitySection() {
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          progressBarFull.style.width = 100 * progress + "%";
+          }).then((unityInstance) => {
+            unityGameInstance = unityInstance;
+            loadingBar.style.display = "none";
+          }).catch((message) => {
+            console.error(message);
+          });
+      };
+
+      document.body.appendChild(script);
+    }
+    InitUnitySection();
+
+      
+    window.onfocus = function() {
+      unityGameInstance.SendMessage("YTGameWrapper", "ReceiveOnResumeEvent");
+    };
+    window.onblur = function() {
+      unityGameInstance.SendMessage("YTGameWrapper", "ReceiveOnPauseEvent");
+    };
+  </script>
+</body>
+</html>
